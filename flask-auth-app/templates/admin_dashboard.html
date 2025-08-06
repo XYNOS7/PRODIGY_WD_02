@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard | Prodigy Auth</title>
+
+  <!-- Google Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+  <style>
+    :root {
+      --accent: #00c6ff;
+      --accent-dark: #0072ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: url("https://d2kpsqugw3mzyzcbyvl2txzpu4vutz35vbjsbe5idcd36cy6spva.arweave.net/HpT5Qoa22ZxkQcVXqd8vpytJ532oUyCTqBiHvwsek-o") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.35);
+      color: #080808;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .top-actions a {
+      text-decoration: none;
+      color: var(--accent-dark);
+      font-weight: bold;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+    }
+
+    .top-actions a .material-icons {
+      font-size: 18px;
+      margin-right: 4px;
+    }
+
+    .top-actions a:hover {
+      color: var(--accent);
+    }
+
+    .add-user-btn {
+      display: block;
+      width: fit-content;
+      margin: -0.5rem auto 1rem auto;
+      background: var(--accent-dark);
+      color: white;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .add-user-btn .btn-text {
+      transform: translateY(-5px); /* Only lift the text */
+      display: inline-block;
+    }
+
+    .add-user-btn:hover {
+      background: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      vertical-align: middle;
+      font-size: 15px;
+    }
+
+    th {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    td {
+      background-color: rgba(255, 255, 255, 0.1);
+      font-weight: 500;
+    }
+
+    a.btn {
+      padding: 0.4rem 0.8rem;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .edit-btn {
+      background: orange;
+    }
+
+    .edit-btn:hover {
+      background: darkorange;
+    }
+
+    .delete-btn {
+      background: crimson;
+    }
+
+    .delete-btn:hover {
+      background: darkred;
+    }
+
+    .btn .material-icons {
+      font-size: 16px;
+      margin-right: 4px;
+    }
+
+    @media (max-width: 600px) {
+      table, th, td {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* --- FLASH MESSAGE ANIMATION --- */
+    .flash-message {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--accent-dark);
+  color: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  font-size: 15px;
+  z-index: 9999;
+  animation: fadeSlide 5s ease-in-out forwards;
+}
+
+@keyframes fadeSlide {
+  0% { transform: translateX(100%); opacity: 0; }
+  10% { transform: translateX(0); opacity: 1; }
+  80% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Action Buttons -->
+    <div class="top-actions">
+      <a href="{{ url_for('admin_logout') }}"><span class="material-icons">logout</span>Logout</a>
+      <a href="{{ url_for('home') }}"><span class="material-icons">home</span>Home</a>
+    </div>
+
+    <h2>Admin Dashboard</h2>
+
+    <a href="{{ url_for('add_user') }}" class="add-user-btn">
+      <span class="material-icons">person_add</span> <span class="btn-text">Add New User</span>
+    </a>
+
+    {% if users %}
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Username</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+            <tr>
+              <td>{{ user[0] }}</td>
+              <td>{{ user[1] }}</td>
+              <td>{{ user[2] }}</td>
+              <td>
+                <a href="{{ url_for('edit_user', user_id=user[0]) }}" class="btn edit-btn">
+                  <span class="material-icons">edit</span>Edit
+                </a>
+                <a href="{{ url_for('delete_user', user_id=user[0]) }}" class="btn delete-btn" onclick="return confirm('Are you sure you want to delete this user?');">
+                  <span class="material-icons">delete</span>Delete
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No users found.</p>
+    {% endif %}
+  </div>
+
+    <!-- Flash Message -->
+    {% with messages = get_flashed_messages(category_filter=["success", "info", "error"]) %}
+      {% if messages %}
+        <div class="flash-message">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+</body>
+</html>

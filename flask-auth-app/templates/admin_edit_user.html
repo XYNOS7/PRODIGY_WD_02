@@ -1,0 +1,93 @@
+<!-- templates/admin_edit_user.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit User | Prodigy Auth</title>
+  <style>
+    body {
+      background: url("https://d2kpsqugw3mzyzcbyvl2txzpu4vutz35vbjsbe5idcd36cy6spva.arweave.net/HpT5Qoa22ZxkQcVXqd8vpytJ532oUyCTqBiHvwsek-o") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(18px);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 400px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    form input {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background: orange;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: darkorange;
+    }
+
+    .error {
+      background: rgba(255, 0, 0, 0.2);
+      padding: 0.5rem;
+      border-left: 4px solid red;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .back-link {
+      margin-top: 1rem;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: #0072ff;
+    }
+
+    .back-link:hover {
+      color: #00c6ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>✏️ Edit User</h2>
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+    <form method="POST">
+      <input type="text" name="full_name" value="{{ user[1] }}" required placeholder="Full Name">
+      <input type="text" name="username" value="{{ user[2] }}" required placeholder="Username">
+      <button type="submit">Update</button>
+    </form>
+    <a class="back-link" href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+  </div>
+</body>
+</html>
